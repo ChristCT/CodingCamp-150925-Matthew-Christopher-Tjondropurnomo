@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todo List — Matthew PMC Project</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <header>
+      <h1 id="title" class="title">PMC Todo List</h1>
+      <span id="summary" class="pill" aria-live="polite">0 total</span>
+    </header>
+
+    <!-- lagi buat form dulu disini -->
+    <form id="todoForm" novalidate>
+      <label class="sr-only" for="task">Task</label>
+      <input id="task" class="field" type="text" placeholder="Add a to-do…" autocomplete="off" />
+
+      <label class="sr-only" for="due">Due date</label>
+      <input id="due" class="field" type="date" />
+
+      <label class="sr-only" for="priority">Priority</label>
+      <select id="priority" class="select">
+        <option value="normal" selected>Priority: Normal</option>
+        <option value="low">Priority: Low</option>
+        <option value="high">Priority: High</option>
+      </select>
+
+      <button id="addBtn" class="btn add" type="submit" title="Add task" aria-label="Add task">+</button>
+    </form>
+    <div id="errors" class="form-errors" aria-live="assertive"></div>
+
+    <!-- buat control button2 nya -->
+    <div class="controls" role="group" aria-label="Filters and bulk actions">
+      <select id="statusFilter" class="select">
+        <option value="all">All status</option>
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="overdue">Overdue</option>
+      </select>
+
+      <select id="dateFilter" class="select">
+        <option value="any">Any date</option>
+        <option value="today">Due Today</option>
+        <option value="week">Due This Week</option>
+      </select>
+
+      <input id="search" class="field" type="search" placeholder="Search task…" />
+
+      <button id="applyFilters" class="btn secondary" type="button">Filter</button>
+      <button id="clearFilters" class="btn ghost" type="button">Clear Filters</button>
+      <span style="flex:1 1 auto"></span>
+      <button id="deleteAll" class="btn danger" type="button" disabled>Delete All</button>
+    </div>
+
+    <!-- dibuat tabel nya -->
+    <div class="table-wrap" role="region" aria-label="To-do list table">
+      <table id="table">
+        <thead>
+          <tr>
+            <th style="width:42%">Task</th>
+            <th style="width:18%">Due Date</th>
+            <th style="width:16%">Status</th>
+            <th style="width:24%">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr id="emptyRow"><td colspan="4" class="empty">No tasks found</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
